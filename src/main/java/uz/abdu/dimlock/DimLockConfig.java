@@ -1,4 +1,4 @@
-package uz.abdu.endlock;
+package uz.abdu.dimlock;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -16,26 +16,26 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * JSON configuration for dimension locking stored at /config/endlock.json.
+ * JSON configuration for DimLock stored at /config/dimlock.json.
  */
-public class EndLockConfig {
+public class DimLockConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static final Path CONFIG_PATH = FMLPaths.CONFIGDIR.get().resolve("endlock.json");
+    private static final Path CONFIG_PATH = FMLPaths.CONFIGDIR.get().resolve("dimlock.json");
 
     public String blockedMessage = "&c%dimension% hozircha yopiq!";
     public Map<String, Boolean> lockedDimensions = new LinkedHashMap<>();
 
-    public static EndLockConfig load() {
-        EndLockConfig cfg = null;
+    public static DimLockConfig load() {
+        DimLockConfig cfg = null;
         if (Files.exists(CONFIG_PATH)) {
             try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
-                cfg = GSON.fromJson(reader, EndLockConfig.class);
+                cfg = GSON.fromJson(reader, DimLockConfig.class);
             } catch (Exception e) {
-                System.err.println("[EndLock] Failed to read config, using defaults: " + e.getMessage());
+                System.err.println("[DimLock] Failed to read config, using defaults: " + e.getMessage());
             }
         }
         if (cfg == null) {
-            cfg = new EndLockConfig();
+            cfg = new DimLockConfig();
         }
         if (cfg.blockedMessage == null || cfg.blockedMessage.isEmpty()) {
             cfg.blockedMessage = "&c%dimension% hozircha yopiq!";
@@ -46,21 +46,21 @@ public class EndLockConfig {
         if (cfg.lockedDimensions.isEmpty()) {
             cfg.lockedDimensions.put("minecraft:overworld", false);
             cfg.lockedDimensions.put("minecraft:the_nether", false);
-            cfg.lockedDimensions.put("minecraft:the_end", true);
+            cfg.lockedDimensions.put("minecraft:the_end", false);
         }
         cfg.save();
         return cfg;
     }
 
     /**
-     * Ensures every dimension registered on the server appears in the config map.
+     * Ensures every dimension registered on the server appears in the config map (default unlocked).
      */
     public void syncServerDimensions(MinecraftServer server) {
         boolean changed = false;
         for (ResourceKey<Level> key : server.levelKeys()) {
             String id = key.location().toString();
             if (!lockedDimensions.containsKey(id)) {
-                lockedDimensions.put(id, id.equals("minecraft:the_end"));
+                lockedDimensions.put(id, false);
                 changed = true;
             }
         }
@@ -85,7 +85,7 @@ public class EndLockConfig {
                 GSON.toJson(this, writer);
             }
         } catch (IOException e) {
-            System.err.println("[EndLock] Failed to save config: " + e.getMessage());
+            System.err.println("[DimLock] Failed to save config: " + e.getMessage());
         }
     }
 }

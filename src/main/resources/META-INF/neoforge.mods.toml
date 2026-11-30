@@ -3,21 +3,21 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="endlock"
+modId="dimlock"
 version="1.0.0"
-displayName="EndLock"
+displayName="DimLock"
 description='''
-100% server-side mod to lock or unlock The End dimension via config or /endlock command.
+100% server-side mod to lock or unlock any dimension via /dimlock or /config/dimlock.json.
 '''
 
-[[dependencies.endlock]]
+[[dependencies.dimlock]]
 modId="neoforge"
 type="required"
 versionRange="[21.1,)"
 ordering="NONE"
 side="SERVER"
 
-[[dependencies.endlock]]
+[[dependencies.dimlock]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.22)"
