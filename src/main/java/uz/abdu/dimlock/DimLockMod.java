@@ -278,7 +278,7 @@ public class DimLockMod {
                     ServerBossEvent created = new ServerBossEvent(
                             title,
                             BossEvent.BossBarColor.YELLOW,
-                            BossEvent.BossBarStyle.PROGRESS
+                            BossEvent.BossBarOverlay.PROGRESS
                     );
                     for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                         created.addPlayer(p);
