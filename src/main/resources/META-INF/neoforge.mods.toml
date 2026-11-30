@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="endlock"
+version="1.0.0"
+displayName="EndLock"
+description='''
+100% server-side mod to lock or unlock The End dimension via config or /endlock command.
+'''
+
+[[dependencies.endlock]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="SERVER"
+
+[[dependencies.endlock]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="SERVER"
