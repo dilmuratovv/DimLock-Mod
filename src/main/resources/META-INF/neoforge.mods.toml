@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="dimlock"
-version="1.0.0"
+version="1.1.0"
 displayName="DimLock"
 description='''
 100% server-side mod to lock or unlock any dimension via /dimlock or /config/dimlock.json.
